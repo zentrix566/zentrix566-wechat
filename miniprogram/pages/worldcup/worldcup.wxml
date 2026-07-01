@@ -1,0 +1,46 @@
+<view class="kick">
+  <!-- 比分板 -->
+  <view class="board">
+    <text class="score">进球 {{score}} / {{maxShots}}</text>
+    <text class="remain">剩余 {{maxShots - shotsTaken}}</text>
+  </view>
+
+  <!-- 球场 -->
+  <view class="game">
+    <canvas
+      type="2d"
+      id="kickCanvas"
+      class="canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    ></canvas>
+
+    <view wx:if="{{gameState === 'aiming'}}" class="hint">拖拽调整方向与力度，松开射门！</view>
+
+    <view wx:if="{{gameState === 'goal'}}" class="pop goal">🎉 进球！</view>
+    <view wx:if="{{gameState === 'saved'}}" class="pop saved">🧤 被扑出！</view>
+    <view wx:if="{{gameState === 'miss'}}" class="pop miss">😅 射偏了！</view>
+
+    <view wx:if="{{gameState === 'finished'}}" class="overlay">
+      <view class="panel">
+        <text class="panel-title">🏆 比赛结束</text>
+        <text class="big">{{score}} / {{maxShots}} 球</text>
+        <text class="rate">命中率 {{rate}}%</text>
+        <button class="panel-btn" bindtap="onResetGame">再来一局</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <button
+      class="ctrl-btn"
+      size="mini"
+      disabled="{{gameState === 'flying' || gameState === 'finished'}}"
+      bindtap="onResetShot"
+    >重置球位</button>
+    <button class="ctrl-btn" size="mini" bindtap="onResetGame">重新开始</button>
+  </view>
+</view>

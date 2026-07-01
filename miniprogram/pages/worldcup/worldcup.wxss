@@ -1,0 +1,139 @@
+.kick {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 16rpx 20rpx 20rpx;
+  box-sizing: border-box;
+}
+
+.board {
+  display: flex;
+  gap: 24rpx;
+  align-items: center;
+  padding: 8rpx 4rpx 12rpx;
+}
+
+.score {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6ea8ff;
+}
+
+.remain {
+  font-size: 26rpx;
+  color: #a79fca;
+}
+
+.game {
+  position: relative;
+  flex: 1;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.4);
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hint {
+  position: absolute;
+  bottom: 24rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.pop {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60rpx;
+  font-weight: 700;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.pop.goal {
+  color: #ffd700;
+}
+
+.pop.saved {
+  color: #ff6b6b;
+}
+
+.pop.miss {
+  color: #ccc;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #2a2440;
+  padding: 40rpx 56rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.4);
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #f3f0ff;
+  margin-bottom: 12rpx;
+}
+
+.big {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #6ea8ff;
+}
+
+.rate {
+  margin: 8rpx 0 24rpx;
+  font-size: 26rpx;
+  color: #a79fca;
+}
+
+.panel-btn {
+  font-size: 28rpx;
+  color: #fff;
+  background: #2f6fed;
+  border-radius: 10rpx;
+  padding: 0 32rpx;
+}
+
+.controls {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+
+.ctrl-btn {
+  margin: 0;
+  font-size: 26rpx;
+  color: #f3f0ff;
+  background: #3a3358;
+  border-radius: 10rpx;
+}
+
+.ctrl-btn[disabled] {
+  opacity: 0.4;
+}

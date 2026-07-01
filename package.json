@@ -1,0 +1,18 @@
+{
+  "name": "zentrix566-wechat",
+  "version": "1.0.0",
+  "description": "把 Vue 小游戏搬进微信小程序：多米诺骨牌 + 密闭空间发疯小人",
+  "scripts": {},
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "canvas",
+    "game"
+  ],
+  "author": "zentrix566",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "miniprogram-api-typings": "^2.8.3-1"
+  }
+}

@@ -1,0 +1,28 @@
+<view class="home">
+  <view class="header">
+    <text class="title">🎮 小游戏合集</text>
+    <text class="subtitle">从 Vue 项目搬进微信小程序的趣味 Demo</text>
+  </view>
+
+  <view class="cards">
+    <view
+      class="card"
+      wx:for="{{games}}"
+      wx:key="key"
+      data-url="{{item.url}}"
+      bindtap="onCardTap"
+      hover-class="card-hover"
+    >
+      <text class="card-emoji">{{item.emoji}}</text>
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-desc">{{item.desc}}</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text>作者 zentrix566 · 基于 Canvas 2D 重绘</text>
+  </view>
+</view>

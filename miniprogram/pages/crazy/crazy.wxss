@@ -1,0 +1,254 @@
+.crazy {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 12rpx 16rpx 16rpx;
+  box-sizing: border-box;
+}
+
+/* 统计条 */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx 18rpx;
+  padding: 8rpx 4rpx;
+}
+
+.stat {
+  font-size: 22rpx;
+  color: #cfc7ee;
+}
+
+/* 舞台 */
+.stage {
+  position: relative;
+  flex: 1;
+  margin: 10rpx 0;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 6rpx solid #4a3423;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.4);
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 操作菜单 */
+.menu {
+  position: absolute;
+  width: 150px;
+  background: rgba(30, 26, 46, 0.96);
+  border-radius: 12rpx;
+  padding: 8rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.5);
+  z-index: 30;
+}
+
+.menu-item {
+  padding: 12rpx 16rpx;
+  font-size: 26rpx;
+  color: #f3f0ff;
+  border-radius: 8rpx;
+}
+
+.menu-item.danger {
+  color: #ff8787;
+}
+
+/* 成就弹窗 */
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 24rpx;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 14rpx 24rpx;
+  background: rgba(255, 212, 59, 0.95);
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.4);
+  z-index: 40;
+}
+
+.toast-emoji {
+  font-size: 44rpx;
+}
+
+.toast-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.toast-label {
+  font-size: 20rpx;
+  color: #7a5b00;
+}
+
+.toast-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3a2b00;
+}
+
+/* 控制面板 */
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  align-items: center;
+}
+
+.mini {
+  margin: 0;
+  font-size: 24rpx;
+  color: #f3f0ff;
+  background: #3a3358;
+  border-radius: 10rpx;
+  padding: 0 4rpx;
+}
+
+.mini.warn {
+  background: #b5462f;
+  color: #fff;
+}
+
+.place-row {
+  padding-top: 4rpx;
+}
+
+.place-label {
+  font-size: 22rpx;
+  color: #a79fca;
+}
+
+.chip {
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  color: #cfc7ee;
+  background: #2a2440;
+  border-radius: 20rpx;
+}
+
+.chip-on {
+  background: #2f6fed;
+  color: #fff;
+}
+
+/* 事件播报 */
+.news {
+  height: 140rpx;
+  margin-top: 4rpx;
+  padding: 8rpx 12rpx;
+  background: #221d36;
+  border-radius: 12rpx;
+}
+
+.news-item {
+  display: flex;
+  gap: 10rpx;
+  padding: 3rpx 0;
+}
+
+.news-time {
+  font-size: 20rpx;
+  color: #6b6392;
+  flex-shrink: 0;
+}
+
+.news-text {
+  font-size: 22rpx;
+  color: #cfc7ee;
+}
+
+/* 图鉴 */
+.guide-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.guide-panel {
+  width: 86%;
+  max-height: 78vh;
+  background: #2a2440;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.guide-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #f3f0ff;
+}
+
+.guide-close {
+  font-size: 36rpx;
+  color: #a79fca;
+  padding: 0 8rpx;
+}
+
+.guide-body {
+  flex: 1;
+}
+
+.guide-group {
+  margin-bottom: 16rpx;
+}
+
+.guide-group-title {
+  display: block;
+  font-size: 24rpx;
+  color: #ffd43b;
+  margin-bottom: 8rpx;
+}
+
+.guide-item {
+  display: flex;
+  gap: 14rpx;
+  padding: 8rpx 0;
+  align-items: center;
+}
+
+.guide-emoji {
+  font-size: 40rpx;
+}
+
+.guide-item-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-name {
+  font-size: 26rpx;
+  color: #f3f0ff;
+  font-weight: 600;
+}
+
+.guide-desc {
+  font-size: 22rpx;
+  color: #a79fca;
+  line-height: 1.35;
+}

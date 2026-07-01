@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/domino/domino",
+    "pages/crazy/crazy",
+    "pages/worldcup/worldcup"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1f1b2e",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "小游戏合集",
+    "backgroundColor": "#1f1b2e"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

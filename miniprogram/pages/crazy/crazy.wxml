@@ -1,0 +1,105 @@
+<view class="crazy">
+  <!-- 统计条 -->
+  <view class="stats">
+    <text class="stat">{{moodEmoji}} Lv.{{chaosLevel}}·{{chaosName}}</text>
+    <text class="stat">😈 疯子 {{madmen}}</text>
+    <text class="stat">😱 惊慌 {{panicking}}</text>
+    <text class="stat">💥 砸毁 {{smashed}}</text>
+    <text class="stat">🏆 {{achievements.length}}/{{achieveTotal}}</text>
+  </view>
+
+  <!-- 舞台 -->
+  <view class="stage">
+    <canvas
+      type="2d"
+      id="crazyCanvas"
+      class="canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    ></canvas>
+
+    <!-- 角色操作菜单 -->
+    <view
+      wx:if="{{menu.show}}"
+      class="menu"
+      style="left: {{menu.left}}px; top: {{menu.top}}px;"
+      catchtouchstart="noop"
+    >
+      <view class="menu-item" data-action="shoo" bindtap="onMenuAction">🏃 驱赶</view>
+      <view class="menu-item" data-action="calm" bindtap="onMenuAction">😌 安抚</view>
+      <view class="menu-item" data-action="speed" bindtap="onMenuAction">⚡ 加速</view>
+      <view class="menu-item danger" data-action="remove" bindtap="onMenuAction">❌ 删除</view>
+    </view>
+
+    <!-- 成就解锁弹窗 -->
+    <view wx:if="{{toast.show}}" class="toast">
+      <text class="toast-emoji">{{toast.emoji}}</text>
+      <view class="toast-body">
+        <text class="toast-label">成就解锁</text>
+        <text class="toast-name">{{toast.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 控制面板 -->
+  <view class="control">
+    <view class="row spawn-row">
+      <button class="mini" size="mini" bindtap="onAddMadman">+疯子</button>
+      <button class="mini" size="mini" bindtap="onAddNpc">+路人</button>
+      <button class="mini" size="mini" bindtap="onAddObject">+物体</button>
+      <button class="mini" size="mini" bindtap="onAddCat">+猫</button>
+      <button class="mini" size="mini" bindtap="onAddGuard">+保安</button>
+    </view>
+
+    <view class="row">
+      <button class="mini warn" size="mini" bindtap="onChaos">🔥 混乱+</button>
+      <button class="mini" size="mini" bindtap="onToggleRun">{{running ? '⏸ 暂停' : '▶ 继续'}}</button>
+      <button class="mini" size="mini" bindtap="onToggleSound">{{soundOn ? '🔊' : '🔇'}}</button>
+      <button class="mini" size="mini" bindtap="onOpenGuide">📖 图鉴</button>
+      <button class="mini" size="mini" bindtap="onReset">↺ 重置</button>
+    </view>
+
+    <view class="row place-row">
+      <text class="place-label">点空地放置：</text>
+      <view
+        wx:for="{{placeKinds}}"
+        wx:key="key"
+        class="chip {{placeKind === item.key ? 'chip-on' : ''}}"
+        data-kind="{{item.key}}"
+        bindtap="onSelectKind"
+      >{{item.label}}</view>
+    </view>
+
+    <!-- 事件播报 -->
+    <scroll-view class="news" scroll-y scroll-into-view="{{lastNewsId}}" scroll-with-animation>
+      <view wx:for="{{news}}" wx:key="id" id="news-{{item.id}}" class="news-item">
+        <text class="news-time">{{item.time}}</text>
+        <text class="news-text">{{item.text}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 角色图鉴 -->
+  <view wx:if="{{showGuide}}" class="guide-mask" bindtap="onCloseGuide">
+    <view class="guide-panel" catchtap="noop">
+      <view class="guide-head">
+        <text class="guide-title">📖 角色图鉴</text>
+        <text class="guide-close" bindtap="onCloseGuide">✕</text>
+      </view>
+      <scroll-view class="guide-body" scroll-y>
+        <view wx:for="{{guide}}" wx:for-item="grp" wx:key="group" class="guide-group">
+          <text class="guide-group-title">{{grp.group}}</text>
+          <view wx:for="{{grp.items}}" wx:for-item="it" wx:key="name" class="guide-item">
+            <text class="guide-emoji">{{it.emoji}}</text>
+            <view class="guide-item-body">
+              <text class="guide-name">{{it.name}}</text>
+              <text class="guide-desc">{{it.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

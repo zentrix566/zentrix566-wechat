@@ -1,0 +1,48 @@
+<view class="domino">
+  <view class="top">
+    <text class="subtitle">在下面区域按住手指画一条路线，松手生成骨牌，再点「推倒」。</text>
+  </view>
+
+  <view class="panel">
+    <view class="field">
+      <text class="field-label">间距 {{spacing}}px</text>
+      <slider
+        class="field-slider"
+        min="18"
+        max="60"
+        value="{{spacing}}"
+        disabled="{{running}}"
+        block-size="18"
+        activeColor="#2f6fed"
+        bindchange="onSpacingChange"
+      />
+    </view>
+
+    <view class="buttons">
+      <button
+        class="btn primary"
+        size="mini"
+        disabled="{{running || !hasRoute}}"
+        bindtap="onPush"
+      >推倒 ▶</button>
+      <button class="btn" size="mini" disabled="{{running}}" bindtap="onRedraw">重画</button>
+      <button class="btn" size="mini" bindtap="onToggleSound">{{soundOn ? '🔊 声音' : '🔇 静音'}}</button>
+    </view>
+
+    <text class="status">已生成 {{count}} 块 · 已倒下 {{fallen}}</text>
+  </view>
+
+  <view class="stage">
+    <canvas
+      type="2d"
+      id="dominoCanvas"
+      class="canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    ></canvas>
+  </view>
+
+  <text class="hint" wx:if="{{finished}}">连锁完成 🎉 点「推倒」再来一次，或「重画」换条路线。</text>
+</view>

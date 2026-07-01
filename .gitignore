@@ -1,0 +1,17 @@
+# 依赖与产物
+node_modules/
+miniprogram_npm/
+dist/
+
+# 日志与环境
+*.log
+.env
+
+# 微信开发者工具本地私有配置（含本机路径等，不入库）
+project.private.config.json
+
+# 编辑器与操作系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
